@@ -3,17 +3,7 @@
 import React from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import {
-  BarChart3,
-  CalendarDays,
-  ChevronLeft,
-  ChevronRight,
-  FileSpreadsheet,
-  LayoutDashboard,
-  LineChart,
-  Settings,
-  TrendingUp,
-} from 'lucide-react';
+import { BarChart3, CalendarDays, ChevronLeft, ChevronRight, FileSpreadsheet, LayoutDashboard, LineChart, Settings, TrendingUp, Upload } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 interface SidebarProps {
@@ -27,6 +17,7 @@ const NAV_ITEMS = [
   { label: 'Trade Log', href: '/trades', icon: LineChart },
   { label: 'Analytics', href: '/analytics', icon: BarChart3 },
   { label: 'Reports', href: '/reports', icon: FileSpreadsheet },
+  { label: "Import", href: "/import", icon: Upload },
   { label: 'Settings', href: '/settings', icon: Settings },
 ];
 
