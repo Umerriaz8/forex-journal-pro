@@ -1,4 +1,4 @@
-import { DashboardMetrics, Trade } from '@/types/trading';
+﻿import { DashboardMetrics, Trade } from '@/types/trading';
 
 export function calculateDashboardMetrics(trades: Trade[]): DashboardMetrics {
   const closedTrades = trades.filter((t) => t.status === 'CLOSED');
@@ -24,9 +24,9 @@ export function calculateDashboardMetrics(trades: Trade[]): DashboardMetrics {
   }
 
   const sorted = [...closedTrades].sort((a, b) => {
-    const dateDiff = a.trade_date.localeCompare(b.trade_date);
+    const dateDiff = (a.trade_date ?? "").localeCompare(b.trade_date ?? "");
     if (dateDiff !== 0) return dateDiff;
-    return a.created_at.localeCompare(b.created_at);
+    return (a.created_at ?? "").localeCompare(b.created_at ?? "");
   });
 
   let netPnl = 0;
@@ -131,7 +131,7 @@ export interface EquityPoint {
 export function buildEquityCurve(trades: Trade[]): EquityPoint[] {
   const closed = trades
     .filter((t) => t.status === 'CLOSED')
-    .sort((a, b) => a.trade_date.localeCompare(b.trade_date));
+    .sort((a, b) => (a.trade_date ?? "").localeCompare(b.trade_date ?? ""));
 
   const groupedByDate = new Map<string, number>();
   for (const trade of closed) {

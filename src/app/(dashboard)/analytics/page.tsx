@@ -1,5 +1,6 @@
 'use client';
 
+
 import React, { useMemo } from 'react';
 import {
   Activity,
@@ -10,7 +11,7 @@ import {
   TrendingUp,
 } from 'lucide-react';
 import { MetricCard } from '@/components/dashboard/MetricCard';
-import { SAMPLE_TRADES } from '@/lib/mock-trades';
+import { useTrades } from '@/hooks/useTrades';
 import { cn } from '@/lib/utils';
 import { formatCurrency, formatNumber } from '@/lib/utils/currency';
 import { Trade } from '@/types/trading';
@@ -56,8 +57,9 @@ function buildStats(
 }
 
 export default function AnalyticsPage() {
+  const { trades } = useTrades();
   const closedTrades = useMemo(
-    () => SAMPLE_TRADES.filter((t) => t.status === 'CLOSED'),
+    () => trades.filter((t) => t.status === 'CLOSED'),
     []
   );
 

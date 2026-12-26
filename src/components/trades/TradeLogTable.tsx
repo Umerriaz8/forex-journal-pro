@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import React, { useMemo, useState } from 'react';
 import {
@@ -46,9 +46,9 @@ export function TradeLogTable({
 
     return [...trades]
       .sort((a, b) => {
-        const dateCmp = b.trade_date.localeCompare(a.trade_date);
+        const dateCmp = (b.trade_date ?? "").localeCompare(a.trade_date ?? "");
         if (dateCmp !== 0) return dateCmp;
-        return b.created_at.localeCompare(a.created_at);
+        return (b.created_at ?? "").localeCompare(a.created_at ?? "");
       })
       .filter((trade) => {
         if (directionFilter !== 'ALL' && trade.direction !== directionFilter) {

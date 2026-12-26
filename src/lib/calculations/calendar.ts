@@ -1,4 +1,4 @@
-import { Trade } from '@/types/trading';
+﻿import { Trade } from '@/types/trading';
 
 export interface CalendarDaySummary {
   date: string; // YYYY-MM-DD
@@ -34,9 +34,9 @@ export function buildDailyCalendarMap(
   const closedTrades = trades
     .filter((t) => t.status === 'CLOSED')
     .sort((a, b) => {
-      const dateCmp = a.trade_date.localeCompare(b.trade_date);
+      const dateCmp = (a.trade_date ?? "").localeCompare(b.trade_date ?? "");
       if (dateCmp !== 0) return dateCmp;
-      return a.created_at.localeCompare(b.created_at);
+      return (a.created_at ?? "").localeCompare(b.created_at ?? "");
     });
 
   for (const trade of closedTrades) {

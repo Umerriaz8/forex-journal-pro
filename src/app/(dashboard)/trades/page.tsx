@@ -1,5 +1,6 @@
 'use client';
 
+
 import React, { useMemo, useState } from 'react';
 import { Activity, Percent, Scale, TrendingUp } from 'lucide-react';
 import { MetricCard } from '@/components/dashboard/MetricCard';
@@ -8,12 +9,12 @@ import {
   TradeFormModal,
 } from '@/components/trades/TradeFormModal';
 import { TradeLogTable } from '@/components/trades/TradeLogTable';
-import { SAMPLE_TRADES } from '@/lib/mock-trades';
+import { useTrades } from '@/hooks/useTrades';
 import { formatCurrency, formatNumber } from '@/lib/utils/currency';
 import { Trade } from '@/types/trading';
 
 export default function TradesPage() {
-  const [trades, setTrades] = useState<Trade[]>(SAMPLE_TRADES);
+  const { trades, setTrades } = useTrades();
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [editingTrade, setEditingTrade] = useState<Trade | null>(null);
 

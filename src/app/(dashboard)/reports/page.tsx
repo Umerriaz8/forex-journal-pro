@@ -1,4 +1,5 @@
-'use client';
+﻿'use client';
+
 
 import React, { useMemo, useState } from 'react';
 import {
@@ -10,7 +11,7 @@ import {
   Flame,
 } from 'lucide-react';
 import { MetricCard } from '@/components/dashboard/MetricCard';
-import { SAMPLE_TRADES } from '@/lib/mock-trades';
+import { useTrades } from '@/hooks/useTrades';
 import { cn } from '@/lib/utils';
 import { formatCurrency, formatNumber } from '@/lib/utils/currency';
 import { Trade } from '@/types/trading';
@@ -38,12 +39,13 @@ function toCsvValue(value: unknown): string {
 }
 
 export default function ReportsPage() {
+  const { trades } = useTrades();
   const [exportNotice, setExportNotice] = useState<string | null>(null);
 
   const closedTrades = useMemo(() => {
-    return [...SAMPLE_TRADES]
+    return [...trades]
       .filter((t) => t.status === 'CLOSED')
-      .sort((a, b) => a.trade_date.localeCompare(b.trade_date));
+      .sort((a, b) => (a.trade_date ?? "").localeCompare(b.trade_date ?? ""));
   }, []);
 
   const stats = useMemo(() => {
@@ -137,7 +139,7 @@ export default function ReportsPage() {
       'mistakes',
     ];
 
-    const rows = SAMPLE_TRADES.map((t) =>
+    const rows = trades.map((t) =>
       [
         toCsvValue(t.id),
         toCsvValue(t.pair),
@@ -171,10 +173,10 @@ export default function ReportsPage() {
   const handleExportJson = () => {
     const payload = {
       exportedAt: new Date().toISOString(),
-      totalTrades: SAMPLE_TRADES.length,
+      totalTrades: trades.length,
       closedTradesCount: closedTrades.length,
       netPnl: stats.totalNetPnl,
-      trades: SAMPLE_TRADES,
+      trades: trades,
     };
     triggerFileDownload(
       JSON.stringify(payload, null, 2),

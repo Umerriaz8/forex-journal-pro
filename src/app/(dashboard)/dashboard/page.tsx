@@ -1,3 +1,5 @@
+'use client';
+
 import React from 'react';
 import {
   Activity,
@@ -17,12 +19,13 @@ import {
   buildEquityCurve,
   calculateDashboardMetrics,
 } from '@/lib/calculations/metrics';
-import { SAMPLE_TRADES } from '@/lib/mock-trades';
+import { useTrades } from '@/hooks/useTrades';
 import { formatCurrency, formatNumber, formatPercent } from '@/lib/utils/currency';
 
 export default function DashboardPage() {
-  const metrics = calculateDashboardMetrics(SAMPLE_TRADES);
-  const equityData = buildEquityCurve(SAMPLE_TRADES);
+  const { trades } = useTrades();
+  const metrics = calculateDashboardMetrics(trades);
+  const equityData = buildEquityCurve(trades);
 
   return (
     <div className="space-y-6">
@@ -122,12 +125,12 @@ export default function DashboardPage() {
               <p className="text-xs text-slate-400">Latest logged positions</p>
             </div>
             <span className="rounded-md bg-slate-800/80 px-2 py-1 font-mono text-xs text-slate-300">
-              {SAMPLE_TRADES.length}
+              {trades.length}
             </span>
           </div>
 
           <div className="space-y-2.5">
-            {SAMPLE_TRADES.slice(0, 5).map((trade) => {
+            {trades.slice(0, 5).map((trade) => {
               const isWin = trade.net_pnl >= 0;
               return (
                 <div

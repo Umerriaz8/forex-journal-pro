@@ -1,4 +1,5 @@
-'use client';
+﻿'use client';
+import { useEffect } from "react";
 
 import React, { useState } from 'react';
 import {
@@ -48,7 +49,8 @@ function loadInitialSettings(): JournalSettings {
 }
 
 export default function SettingsPage() {
-  const [settings, setSettings] = useState<JournalSettings>(loadInitialSettings);
+  const [settings, setSettings] = useState<JournalSettings>(DEFAULT_SETTINGS);
+  useEffect(() => { setSettings(loadInitialSettings()); }, []);
   const [statusMessage, setStatusMessage] = useState<string | null>(null);
 
   const handleSave = (e: React.FormEvent) => {
@@ -294,3 +296,4 @@ export default function SettingsPage() {
     </div>
   );
 }
+
