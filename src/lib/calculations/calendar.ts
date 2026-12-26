@@ -77,8 +77,8 @@ export function calculateMonthlySummary(
 ): MonthlyCalendarSummary {
   const monthKey = formatMonthKey(year, monthZeroIndexed);
 
-  const daysInMonth = Object.values(dailyMap).filter((day) =>
-    day.date.startsWith(`${monthKey}-`)
+  const daysInMonth = Object.values(dailyMap ?? {}).filter((day) =>
+    day?.date?.startsWith(`${monthKey}-`)
   );
 
   let netPnl = 0;
@@ -114,3 +114,4 @@ export function calculateMonthlySummary(
     worstDayPnl,
   };
 }
+
