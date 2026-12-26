@@ -86,8 +86,8 @@ export default function ImportPage() {
       <div><h1 className="text-2xl font-semibold tracking-tight">Import Trades</h1><p className="text-sm text-muted-foreground">Sync a broker or import a file</p></div>
       <div className="space-y-1.5">
         <label className="text-xs uppercase tracking-wider text-muted-foreground">Import into</label>
-        <select value={account} onChange={(e) => setAccount(e.target.value)} className="w-full rounded-lg border bg-background px-3 py-2.5 text-sm">
-          {ACCOUNTS.map((acc) => <option key={acc} value={acc}>{acc}</option>)}
+        <select value={account} onChange={(e) => setAccount(e.target.value)} style={{ backgroundColor: "#0b1320", color: "#f1f5f9", colorScheme: "dark" }} className="w-full rounded-lg border border-border px-3 py-2.5 text-sm">
+          {ACCOUNTS.map((acc) => <option key={acc} value={acc} style={{ backgroundColor: "#0b1320", color: "#f1f5f9" }}>{acc}</option>)}
         </select>
         <div className="flex items-center gap-2 text-xs text-muted-foreground"><span className="h-2 w-2 rounded-full bg-emerald-500/80" /><span>No broker connected</span></div>
       </div>
